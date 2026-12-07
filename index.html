@@ -1,111 +1,300 @@
----
-layout: default
-title: Home
----
+<!DOCTYPE html>
+<html lang="en" data-palette="starry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv Jaiswal</title>
+<meta name="description" content="Dhruv Jaiswal, B.Tech. (honors) student in Computer Science and Engineering at IIIT Delhi. Theory of deep learning, algorithmic game theory, algebraic complexity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#ffffff">
+<script>
+{ // pick light or dark before the page draws, so it never flashes the wrong colours
+  const r = document.documentElement; let t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t === 'light' || t === 'dark') r.dataset.theme = t;
+  r.dataset.mode = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+</script>
+<style>
+/* VOICE: a quiet academic homepage, set like a well-made book
+   IDEA: a title page: the painted portrait as the frontispiece, the chapters to its right
+   PICTURE: the Starry Night portrait, which paints itself and lets the visitor see the photo beneath
+   COLOUR and TYPE: warm paper white and near-black ink, one ultramarine accent taken from the painting; EB Garamond + JetBrains Mono
+   LAYOUT: sticky frontispiece column on the left, sections on the right; one column on phones, portrait first */
+/* Each painting palette has a page theme, in light and dark. data-palette is set by the portrait,
+   data-mode by the light/dark switch (or the system setting). Default = Starry Night, light. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --ink: #1c1a16; --muted: #6a655b; --rule: #dcd7cc; --accent: #22408a; --plate: #fbfaf7;
+  --serif: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+:root[data-mode=dark] { color-scheme: dark; --bg: #0c1430; --ink: #e8ebf5; --muted: #9aa6c8; --rule: #26335e; --accent: #f0c443; --plate: #111b3d; }
+:root[data-palette=cypress] { --bg: #f4f6ef; --ink: #1b231d; --muted: #5b685d; --rule: #d1dacb; --accent: #2f6b3f; --plate: #fbfcf8; }
+:root[data-palette=cypress][data-mode=dark] { --bg: #0d1813; --ink: #e5ece4; --muted: #9db0a0; --rule: #23362b; --accent: #d9b44a; --plate: #12211a; }
+:root[data-palette=blossom] { --bg: #fff4f7; --ink: #2a1520; --muted: #7a5866; --rule: #efd1dc; --accent: #b23a69; --plate: #fffafc; }
+:root[data-palette=blossom][data-mode=dark] { --bg: #1c0d17; --ink: #f6e6ee; --muted: #c39aae; --rule: #3d2232; --accent: #f29ab8; --plate: #24111d; }
+:root[data-palette=photo] { --bg: #fffcf5; --ink: #1c1a16; --muted: #6a655b; --rule: #e2dbcc; --accent: #956414; --plate: #fffefa; }
+:root[data-palette=photo][data-mode=dark] { --bg: #14110d; --ink: #ebe7de; --muted: #a39d90; --rule: #34312a; --accent: #e0b85a; --plate: #1a1915; }
+/* the page eases into each new palette instead of snapping */
+body, .topbar, .plate, .entry, .timeline, .timeline li, .docs, .docs li, .projects li, pre.bib, .copy, h2::after { transition: background-color .9s ease, color .9s ease, border-color .9s ease; }
+a, .tag, .mark, .theme, .acts a, .acts button, .docs a, .intro p:first-of-type::first-letter { transition: color .9s ease, text-decoration-color .9s ease; }
+.canvas-box { transition: background-color .9s ease; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.6 var(--serif); overflow-x: clip; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-<h1>It's me, hi</h1>
+.topbar { max-width: 1180px; margin: 0 auto; padding: 14px max(4vw, 16px); display: flex; justify-content: flex-end; border-bottom: 1px solid var(--rule); }
+.mono, .tag, .links a, .theme, figcaption, .meta, .date { font-family: var(--mono); }
+.theme { font-size: 12px; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 10px 4px; min-height: 44px; }
+.theme:hover { color: var(--accent); }
 
-<p>I’m a free thinker who is a jack of all trades. I’m currently pursuing my degree in Computer Science engineering, but more often than not, I find myself reading math journals and falling in love with the subject’s elegance.
+.page { max-width: 1180px; margin: 0 auto; padding: 40px max(4vw, 16px) 80px; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: start; }
+.side { position: sticky; top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.plate { margin: 0; border: 1px solid var(--rule); background: var(--plate); padding: 12px; }
+.canvas-box { position: relative; aspect-ratio: 4 / 5; background: #0a1633; overflow: hidden; }
+.canvas-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; white-space: nowrap; font-size: 11px; color: var(--muted); padding: 9px 2px 0; font-variant-numeric: tabular-nums; }
+h1 { font-weight: 500; font-size: 40px; line-height: 1.05; margin: 10px 0 0; letter-spacing: -0.01em; }
+.aff { margin: 0; font-style: italic; color: var(--muted); font-size: 17px; line-height: 1.4; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; }
+.links a { font-size: 12px; text-decoration: none; color: var(--ink); padding: 8px 0; }
+.links a:hover { color: var(--accent); }
 
-I’m enrolled at Indraprastha Institute of Information Technology, Delhi (IIIT Delhi) and hope to complete my undergrad by 2027. Despite being somewhat boxed in by the focus of my degree being computer science, I try my best to take a shot at all sorts of things, from finance to quantum information theory at times.</p>
+main { max-width: 720px; }
+section { margin-bottom: 52px; }
+h2 { display: flex; align-items: center; gap: 16px; font-weight: 500; font-size: 30px; line-height: 1.1; margin: 0 0 18px; }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+p { margin: 0 0 14px; text-align: justify; hyphens: auto; }
+.intro p:first-of-type::first-letter { float: left; font-size: 66px; line-height: 0.82; padding: 6px 8px 0 0; color: var(--accent); font-weight: 500; }
+b, strong { font-weight: 600; }
+.tag { font-size: 11px; letter-spacing: 0.06em; color: var(--accent); }
+.meta { font-size: 12px; color: var(--muted); }
 
-<h3> My Computer Science Journey </h3>
+.entry { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 6px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.entry:last-child { border-bottom: 1px solid var(--rule); }
+.entry .mark { font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 6px; }
+.entry h3 { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 4px 0 4px; }
+.entry .who { margin: 0; font-size: 17px; }
+.entry .where { margin: 0; font-style: italic; color: var(--muted); font-size: 17px; }
+.entry .desc { margin: 6px 0 0; font-size: 17px; text-align: left; }
+.acts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
+.acts a, .acts button, .acts span { font-family: var(--mono); font-size: 12px; }
+.acts a { text-decoration: none; color: var(--accent); padding: 6px 0; }
+.acts a:hover { text-decoration: underline; }
+.acts button { background: none; border: 0; padding: 6px 0; color: var(--accent); cursor: pointer; }
+.acts .soon { color: var(--muted); padding: 6px 0; }
+pre.bib { margin: 10px 0 0; padding: 12px 14px; background: var(--plate); border: 1px solid var(--rule); font: 12px/1.5 var(--mono); overflow-x: auto; white-space: pre; }
+pre.bib[hidden] { display: none; }
 
-<p>  Animation always interested me despite my abysmal drawing skills. It always seemed fascinating how a series of images could merge seamlessly to create something beyond itself, peering into the realm of motion and movement. It’s like every animated movie is like a gigantic flipbook that the creator meticulously made, taking care of every tiny detail, all perfectly crafted to create an unforgettable experience for everyone watching. </p>
+.timeline { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.timeline li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.4; }
+.date { font-size: 12px; color: var(--muted); padding-top: 3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.timeline i { color: var(--muted); }
 
-<p> I never knew what to do with this fascination as traditional animation always required being skilled with the brush, something I could only dream of being. That’s when I found a YouTube channel that changed the structure of my life, Grant Sanderson or, more popularly, 3Blue1Brown. Watching his series on linear algebra, I was mesmerized by the animation of Linear Transformations and Spanning Sets and decided to investigate its workings. To my surprise, it was all code turning into beautiful animation. The open-source library Manim was the source behind this magic, and I was instantly fascinated. I got to work with it at once, even creating videos for any other math presentations I had to give in school to showcase my skills (and score a few extra marks by dazzling the teachers). </p>
+.projects { list-style: none; padding: 0; margin: 14px 0 0; }
+.projects li { padding: 10px 0 10px 18px; border-left: 2px solid var(--rule); margin-bottom: 10px; font-size: 17px; line-height: 1.45; }
+.projects b { display: block; font-size: 18px; }
 
-<p> Fast forward seven years, and my fascination with code has only grown. Today, I’m working with my Operating Systems professor, Vivek Kumar, on developing runtime applications aimed at optimizing energy efficiency and speed. Academically, I gravitate towards Theoretical Computer Science and Machine Learning courses like Theory of Computation and Statistical Machine Learning. </p>
+.contact p { text-align: left; }
+.addr { font-family: var(--mono); font-size: 15px; }
+.copy { font: 12px var(--mono); background: none; border: 1px solid var(--rule); color: var(--ink); padding: 6px 10px; margin-left: 10px; cursor: pointer; border-radius: 3px; min-height: 32px; }
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+.docs { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--rule); }
+.docs li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 17px; }
+.docs a { font-family: var(--mono); font-size: 12px; text-decoration: none; color: var(--accent); white-space: nowrap; }
+footer { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 20px; }
 
-<p> As for the future, I recognize that technology will only become more embedded in daily life, shaping the world in ways we can’t yet imagine. I welcome every twist and turn in this evolving field, all while strengthening my foundations as a coder and developer. From building my own interpreter for a C-like language to recreating Angry Birds from scratch, I see this as just the beginning of my journey of unraveling computers. </p>
+@media (max-width: 860px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 24px; }
+  .side { position: static; align-items: center; text-align: center; }
+  .plate { width: min(100%, 380px); }
+  .links { justify-content: center; }
+  main { max-width: none; }
+}
+@media (max-width: 520px) {
+  body { font-size: 18px; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 26px; }
+  p { text-align: left; }
+  .plate { width: min(100%, 320px); padding: 9px; }
+  .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  .entry .mark { padding-top: 0; }
+  .docs li { flex-direction: column; gap: 2px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar"><button class="theme" id="theme" type="button" aria-label="Switch colour theme">[ &#9680; theme ]</button></header>
 
-<h3> My Mathematics Journey </h3>
+<div class="page">
+  <aside class="side">
+    <figure class="plate">
+      <div class="canvas-box" id="plate">
+        <canvas id="art" data-src="portrait.jpg" tabindex="0" role="img" aria-label="Portrait of Dhruv Jaiswal painted in swirling Starry Night brushstrokes. Hover or drag to see the photo beneath; click or tap to repaint in another palette."></canvas>
+      </div>
+      <figcaption><span id="cap-l">starry night</span><span id="cap-r">composing&hellip;</span></figcaption>
+    </figure>
+    <h1>Dhruv Jaiswal</h1>
+    <p class="aff">Computer Science and Engineering &middot; IIIT Delhi</p>
+    <nav class="links" aria-label="Profiles">
+      <a href="/public/DhruvCV.pdf">[ cv ]</a>
+      <a href="https://github.com/CobaltIII">[ github ]</a>
+      <a href="https://www.linkedin.com/in/dhruv-jaiswal-040458212/">[ linkedin ]</a>
+      <a href="#contact">[ contact ]</a>
+    </nav>
+  </aside>
 
-<p> Mathematics has always fascinated me to limits I have never been able to put across in writing. My relationship with the mathematical arts has been cathartic and liberating at every turn of the journey. My earliest memories of math have been looking at a beautiful proof of converting a repeating decimal to a fraction, seemingly transforming the infinite into a mere ratio of natural numbers. To say that it captivated me would be a gross understatement, it had rocked me to my core irreversibly and incomprehensibly. The proof went something like this, </p>
+  <main>
+    <section class="intro" id="introduction">
+      <h2>Introduction</h2>
+      <p>Hi, I&rsquo;m Dhruv, a final-year B.Tech. (honors) student in <b>Computer Science and Engineering</b> at the <b>Indraprastha Institute of Information Technology Delhi</b>, where I am on the Distinguished Dean&rsquo;s List. I like the mathematics underneath learning and computation, and I tend to reach for functional analysis when I try to understand it.</p>
+      <p>I am writing my undergraduate thesis on C*-algebras and operator theory with Dr. Satish Kumar Pandey. In the summer of 2026 I was a software engineering intern on the Bing Security team at Microsoft AI.</p>
+      <ul class="timeline" aria-label="Education and experience">
+        <li><span class="date">2023 &mdash; 2027</span><span>B.Tech. with honors, Computer Science and Engineering<br><i>IIIT Delhi</i></span></li>
+        <li><span class="date">May &mdash; Jul 2026</span><span>Software Development Engineering Intern, Bing Security<br><i>Microsoft AI, Hyderabad</i></span></li>
+        <li><span class="date">2022</span><span>Class XII (C.B.S.E.)<br><i>Sanskriti School, New Delhi</i></span></li>
+      </ul>
+    </section>
 
-$$\text{Write } 0.\overline{75} \text{ as a fraction} \\ \text{Let } x = 0.\overline{75} \\ \implies 100x = 75.\overline{75} \\ \therefore 100x - x = 99x \equiv 75.\overline{75} -  0.\overline{75} = 75 \\ \equiv 99x = 75 \\ x = \frac{75}{99} $$
+    <section id="research">
+      <h2>Research interests</h2>
+      <p>The theory of deep learning (lottery tickets, kernel methods), algorithmic game theory, algebraic complexity theory, and applications of functional analysis. In particular, I am interested in game-theoretic tools for multi-agent learning, and in algebraic extensions of Boolean complexity classes such as PH and PSPACE.</p>
+      <ul class="projects" aria-label="Current projects">
+        <li><b>How lottery tickets re-learn their parent</b>With Chirag Sehgal, advised by Dr. Vinayak Abrol. Why a pruned &ldquo;ticket&rdquo; trains fast: the mask, chosen on trained weights but applied at initialization, quietly copies part of the training update. <span class="meta">in preparation for ICML 2027</span></li>
+        <li><b>Algebraic complexity: hierarchies beyond VNP</b>Advised by Dr. Nikhil Gupta. Algebraic analogues of the polynomial hierarchy and PSPACE within Valiant&rsquo;s framework. <span class="meta">manuscript in preparation</span></li>
+        <li><b>B.Tech. thesis: C*-algebras and operator theory</b>Advised by Dr. Satish Kumar Pandey. Builds functional analysis from the ground up before treating C*-algebras, following Murphy. <span class="meta">2026 &middot; to appear on arXiv</span></li>
+      </ul>
+    </section>
 
-<p> Something that uses nothing more than 3rd-grade mathematics that taught me the creativity that went into the subject. </p>
+    <section id="publications">
+      <h2>Publications</h2>
+      <div class="entry">
+        <span class="mark">&gt;&gt;</span>
+        <div>
+          <span class="tag">NEURIPS 2026</span>
+          <h3>Epistemic Social Learning: Latent Behavioral Structure under Endogenous Multi-Agent Interaction</h3>
+          <p class="who">J. Shukla, <b>D. Jaiswal</b>, D. Beniwal, K. Kanjilal</p>
+          <p class="where">Advances in Neural Information Processing Systems (NeurIPS), 2026</p>
+          <div class="acts">
+            <a href="https://arxiv.org/abs/2611.27545">arxiv &#8599;</a>
+            <button type="button" class="bibbtn" aria-expanded="false" aria-controls="bib1">+ bibtex</button>
+          </div>
+          <pre class="bib" id="bib1" hidden>@inproceedings{shukla2026epistemic,
+  title     = {Epistemic Social Learning: Latent Behavioral Structure
+               under Endogenous Multi-Agent Interaction},
+  author    = {Shukla, Jainendra and Jaiswal, Dhruv and
+               Beniwal, D. and Kanjilal, Kiriti},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  eprint    = {2611.27545},
+  archivePrefix = {arXiv}
+}</pre>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="mark">&gt;&gt;</span>
+        <div>
+          <span class="tag">TALK &middot; DEC 2026</span>
+          <h3>Catching Infinity in a Bottle: From Functions to Points</h3>
+          <p class="where">Contributed talk, Workshop on Exposition, Exploration, and Depth (DepthTCS), FSTTCS 2026, IIT Delhi</p>
+          <div class="acts"><a href="#writing">companion article &darr;</a></div>
+        </div>
+      </div>
+    </section>
 
-<p> Since then, I’ve sought out math in every place I go, demanding rigor and proofs of things that were never given to us to make sure every piece that falls into place in my understanding of any subject is built on a logical foundation that cannot be shaken by any force. </p>
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <ul class="timeline">
+        <li><span class="date">Aug &mdash; Dec 2026</span><span>Teaching Assistant, <b>Game Theory</b> (ECO311/511)<br><i>IIIT Delhi. Designed question papers and assignments, ran viva-voce evaluations, and wrote the weekly appendices (see <a href="#writing">academic writing</a>).</i></span></li>
+        <li><span class="date">Jan &mdash; May 2026</span><span>Teaching Assistant, <b>Theory of Computation</b> (CSE322)<br><i>IIIT Delhi. Weekly tutorials for a group of 23 students, office hours, and solution sets.</i></span></li>
+        <li><span class="date">2026</span><span><b>Best Teaching Assistant Award</b><br><i>IIIT Delhi</i></span></li>
+      </ul>
+    </section>
 
-<h3> My Finance and Trading Infatuation </h3>
+    <section id="writing">
+      <h2>Academic writing</h2>
+      <div class="entry">
+        <span class="mark">&gt;&gt;</span>
+        <div>
+          <span class="tag">LECTURE NOTES &middot; AUG &mdash; DEC 2026</span>
+          <h3>Weekly Appendices to Game Theory</h3>
+          <p class="desc">Eleven parts, about 60 pages, giving rigorous definitions, statements and derivations for the ECO311/511 lectures. Prepared under Dr. Kiriti Kanjilal.</p>
+          <div class="acts"><a href="/notes/game-theory-appendices.pdf">pdf &#8599;</a></div>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="mark">&gt;&gt;</span>
+        <div>
+          <span class="tag">EXPOSITORY ARTICLE &middot; NOV 2026</span>
+          <h3>Catching Infinity in a Bottle: From Functions to Points</h3>
+          <p class="desc">Derives the representer theorem from the Riesz representation theorem, showing why optimizing over an infinite-dimensional RKHS reduces to a finite combination of kernel functions. Accompanies the DepthTCS 2026 talk.</p>
+          <div class="acts"><a href="/notes/catching-infinity-in-a-bottle.pdf">pdf &#8599;</a></div>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="mark">&gt;&gt;</span>
+        <div>
+          <span class="tag">COURSE PROJECT &middot; 2024</span>
+          <h3>Extending the Tower of Hanoi&ndash;Sierpi&#324;ski Triangle Connection</h3>
+          <p class="desc">With Saanvi Singh and Sanskriti Gupta. Surveys the correspondence between the Tower of Hanoi state graph and the Sierpi&#324;ski triangle, and conjectures a higher-dimensional generalization from empirical patterns.</p>
+          <div class="acts"><a href="https://drive.google.com/file/d/1oxlfG0qY88_6upTzsKx8dzTCHZnCTZwO/view?usp=sharing">pdf &#8599;</a></div>
+        </div>
+      </div>
+    </section>
 
-<p> Honestly, the beginnings of my fascination with finance have been from movies, specifically the 2015 movie The Big Short. There was a line in the film that stuck with me for months; it essentially said, “These outsiders saw the giant lie in the heart of the economy, and they saw it by doing something the rest of the people never thought to do… they looked.” </p>
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>The best way to reach me is by email: <span class="addr">dhruv23200 (at) iiitd.ac.in</span><button class="copy" id="copy" type="button">copy</button></p>
+      <ul class="docs" aria-label="Documents and profiles">
+        <li><span>Curriculum vit&aelig;</span><a href="/public/DhruvCV.pdf">pdf &#8599;</a></li>
+        <li><span>Game theory appendices</span><a href="/notes/game-theory-appendices.pdf">pdf &#8599;</a></li>
+        <li><span>Code and projects</span><a href="https://github.com/CobaltIII">github &#8599;</a></li>
+        <li><span>Competitive programming</span><a href="https://codeforces.com/profile/_Cobalt_">codeforces &#8599;</a></li>
+        <li><span>Professional profile</span><a href="https://www.linkedin.com/in/dhruv-jaiswal-040458212/">linkedin &#8599;</a></li>
+      </ul>
+    </section>
 
-<p> With that line ringing in my ears, I set off to try and find my own observations about the economy. However, it hit me very early on that this was a task that would need a lot of time and patience, so I started. What started as casual curiosity about the 2008 housing market crash soon spiraled into risk modeling and algorithmic trading. </p>
-
-<p> I vividly remember the first time I implemented a trading strategy in Python. It was a simple moving average crossover strategy—elementary by professional standards, but an absolute thrill for someone taking their first steps into algorithmic trading. Watching the backtest results unfold felt like deciphering an encrypted language where every number and trend carried a deeper story. </p>
-
-<p> Recently, after a talk by Adrian Dudek of Optiver at my college, I refueled my drive for researching in the field and gravitated towards high-frequency trading, delving into stochastic calculus and applying it to pricing models like the Black-Scholes. </p>
-
-<p> For me, finance isn’t just about numbers or profit margins; it’s about pattern recognition, strategy, and making sense of uncertainty. Whether it’s the elegance of a well-structured portfolio optimization problem or the real-time thrill of trading, finance is another dimension where my love for math, logic, and technology converge. </p>
-
-<!--
-<figure><a href="https://imcsarag.gumroad.com/l/unittesting101" target="_blank" data-goatcounter-click="UnitTesting101eBook-HomePage"><img src="/assets/UnitTesting101HomePage.png" alt="Download UnitTesting101 for free"/></a></figure>
-
-<p>Everybody brags about their achievements, but here are some of my failures:</p>
-
-<ul>
-<li><a href="/2025/01/14/BeingFired/" target="_blank">I was fired from my first coding job.</a></li>
-<li><a href="/2024/05/27/ApplyingToFaang/" target="_blank">I failed the interview process at a FAANG.</a></li>
-<li>I once crashed a database server with a poorly written query.</li>
-</ul>
-
-<p>Probably I ran a DELETE statement without filtering it first, but I can't remember. And I've introduced (and fixed) so many bugs I can't remember them either.</p>
-
-<p>But I've learned valuable lessons from all those experiences.</p>
-
-<p>And that's what I write about here on <a href="/blog">my blog</a>.</p>
-
-<p>Check <a href="https://www.udemy.com/user/cesar-aguirre-37/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="Courses-Homepage">my courses</a>, download <a href="https://imcsarag.gumroad.com/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="Gumroad-Homepage">my ebooks</a>, and subscribe to <a href="https://fridaylinks.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer" data-goatcounter-click="EmailList-Homepage">my email list</a>.</p>
-
-<p><em>Happy coding!</em></p>
-
-<!--
----
-layout: default
-title: Home
----
-
-<div class="Iterator">
-  {% for post in paginator.posts %}
-  <div class="writer">
-    {{ post.title }}
-  </div>
-  {% endfor %}
+    <footer>&copy; 2026 Dhruv Jaiswal &middot; portrait painted in the browser, line by line</footer>
+  </main>
 </div>
 
-<div class="posts">
-  {% for post in paginator.posts %}
-  <div class="post">
-    <h1 class="post-title">
-      <a href="{{ post.url }}">
-        {{ post.title }}
-      </a>
-    </h1>
-
-    <span class="post-date">{{ post.date | date_to_string }}</span>
-
-    {{ post.content }}
-  </div>
-  {% endfor %}
-</div>
-
-<div class="pagination">
-  {% if paginator.next_page %}
-    <a class="pagination-item older" href="{{ site.baseurl }}page{{paginator.next_page}}">Older</a>
-  {% else %}
-    <span class="pagination-item older">Older</span>
-  {% endif %}
-  {% if paginator.previous_page %}
-    {% if paginator.page == 2 %}
-      <a class="pagination-item newer" href="{{ site.baseurl }}">Newer</a>
-    {% else %}
-      <a class="pagination-item newer" href="{{ site.baseurl }}page{{paginator.previous_page}}">Newer</a>
-    {% endif %}
-  {% else %}
-    <span class="pagination-item newer">Newer</span>
-  {% endif %}
-</div>
--->
+<script>
+{
+  const root = document.documentElement, btn = document.getElementById('theme');
+  const current = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const label = () => {
+    root.dataset.mode = current();
+    btn.textContent = current() === 'dark' ? '[ ☾ dark ]' : '[ ☼ light ]';
+    meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  label();
+  btn.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark'; root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+  for (const b of document.querySelectorAll('.bibbtn')) b.addEventListener('click', () => {
+    const pre = document.getElementById(b.getAttribute('aria-controls')), open = pre.hidden;
+    pre.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '− bibtex' : '+ bibtex';
+  });
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('dhruv23200@iiitd.ac.in'); copy.textContent = 'copied'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(document.querySelector('.addr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'selected'; }
+    setTimeout(() => { copy.textContent = 'copy'; }, 1800);
+  });
+}
+</script>
+<script src="hero.js"></script>
+</body>
+</html>
